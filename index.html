@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduManagePro - Frontend Prototype</title>
+  <style>
+    /* Simple reset */
+    *{box-sizing:border-box;margin:0;padding:0;font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    :root{
+      --bg:#f7f8fb; --card:#fff; --muted:#6b7280; --primary:#0b63d1; --accent:#e11d48; --success:#16a34a; --sidebar:#ffffff; --shadow:0 6px 18px rgba(14,30,37,0.06);
+    }
+    body{background:var(--bg);color:#111;min-height:100vh}
+
+    /* Layout */
+    .app{display:flex;gap:24px}
+    aside.sidebar{width:240px;background:var(--sidebar);height:100vh;padding:20px;border-right:1px solid #eee;position:sticky;top:0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:18px}
+    .brand .logo{width:34px;height:34px;border-radius:6px;background:linear-gradient(135deg,#0b63d1,#00a3ff);display:inline-block}
+    nav.menu{margin-top:6px}
+    nav.menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#374151;text-decoration:none;margin-bottom:6px}
+    nav.menu a.active{background:#f3f6fb;color:var(--primary);font-weight:600}
+
+    .main{flex:1;padding:22px 28px}
+    header.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .topbar .search{display:flex;gap:10px;align-items:center}
+    .card{background:var(--card);border-radius:8px;padding:18px;box-shadow:var(--shadow);}
+
+    /* Dashboard grid */
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+    .kpi{display:flex;flex-direction:column;gap:8px;padding:18px}
+    .kpi .value{font-size:22px;font-weight:700}
+    .analytics{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+
+    /* Bar chart simple */
+    .bars{display:flex;align-items:end;gap:14px;padding:18px;height:170px}
+    .bar{flex:1;background:#0b63d1;border-radius:6px;min-width:18px;display:flex;align-items:flex-end;justify-content:center;color:#fff;padding:6px 2px;font-size:12px}
+
+    /* small widgets */
+    .widgets{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .donut{width:120px;height:120px;border-radius:50%;background:conic-gradient(#0b63d1 0 75%, #10b981 75% 90%, #e5e7eb 90%);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0b63d1}
+
+    /* Quick links */
+    .quicklinks{display:flex;gap:12px;margin-top:18px}
+    .quicklinks button{flex:1;padding:12px;border-radius:8px;border:1px solid #e6eefc;background:#fff}
+
+    /* Modules (Admissions, Fees etc) */
+    .module{display:flex;gap:18px}
+    .module .left{flex:2}
+    .module .right{flex:1}
+
+    form .row{display:flex;gap:12px;margin-bottom:12px}
+    input,select,textarea{width:100%;padding:10px;border-radius:6px;border:1px solid #e6e6e6}
+    label{font-size:13px;color:var(--muted);margin-bottom:6px;display:block}
+    .btn{display:inline-block;padding:10px 14px;border-radius:6px;border:none;background:var(--primary);color:#fff;cursor:pointer}
+    .btn.secondary{background:#fff;color:var(--primary);border:1px solid #e6eefc}
+
+    table{width:100%;border-collapse:collapse}
+    thead th{background:#fafafa;text-align:left;padding:12px;border-bottom:1px solid #eee}
+    tbody td{padding:12px;border-bottom:1px solid #f3f3f3}
+
+    /* responsive */
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.analytics{grid-template-columns:1fr}.sidebar{display:none}.app{flex-direction:column}.main{padding:12px}}
+
+    /* forms and small tweaks */
+    .status{padding:6px 10px;border-radius:20px;font-size:13px}
+    .status.green{background:#ecfdf5;color:var(--success)}
+    .status.orange{background:#fff7ed;color:#f97316}
+    .right .card{position:sticky;top:24px}
+    .logout{position:fixed;left:12px;bottom:12px;padding:12px 16px;background:#ef4444;border-radius:8px;color:white}
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar card">
+      <div class="brand"><span class="logo"></span> EduManagePro</div>
+      <nav class="menu">
+        <a href="#" class="active" data-view="dashboard">🏠 Admin Dashboard</a>
+        <a href="#" data-view="admissions">📝 Admissions</a>
+        <a href="#" data-view="fees">💰 Fees</a>
+        <a href="#" data-view="hostel">🏨 Hostel Management</a>
+        <a href="#" data-view="exams">📚 Examination Records</a>
+        <a href="#" data-view="student">👩‍🎓 Student Dashboard</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2 id="pageTitle">Admin Dashboard</h2>
+        <div class="search">
+          <input placeholder="Search..." style="padding:8px;border-radius:8px;border:1px solid #eee" />
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="text-align:right;font-size:13px;color:var(--muted)">Admin<br/><strong>Rohan</strong></div>
+            <div style="width:38px;height:38px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center">R</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard view -->
+      <section id="dashboard" class="view">
+        <div class="grid">
+          <div class="card kpi"><div class="muted">Total Students</div><div class="value">12,345</div></div>
+          <div class="card kpi"><div class="muted">Fee Collected (YTD)</div><div class="value">₹ 5.2 Cr</div></div>
+          <div class="card kpi"><div class="muted">Hostel Occupancy</div><div class="value">85%</div></div>
+          <div class="card kpi"><div class="muted">Pending Admissions</div><div class="value">128</div></div>
+        </div>
+
+        <div class="analytics">
+          <div class="card">
+            <h3 style="margin-bottom:10px">Monthly Fee Collection</h3>
+            <div class="bars" id="feeBars">
+              <div class="bar" style="height:60px">1.2 Cr</div>
+              <div class="bar" style="height:80px">1.5 Cr</div>
+              <div class="bar" style="height:70px">1.3 Cr</div>
+              <div class="bar" style="height:100px">1.8 Cr</div>
+              <div class="bar" style="height:115px">2.1 Cr</div>
+              <div class="bar" style="height:130px">2.4 Cr</div>
+            </div>
+          </div>
+
+          <div class="widgets">
+            <div class="card" style="display:flex;align-items:center;justify-content:space-between">
+              <div>
+                <div style="font-size:13px;color:var(--muted)">Hostel Availability</div>
+                <div style="display:flex;gap:12px;align-items:center;margin-top:10px">
+                  <div class="donut">85%</div>
+                  <div>
+                    <div style="font-weight:700">Occupied</div>
+                    <div style="color:var(--muted);font-size:13px">85% occupied, 15% available</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4 style="margin-bottom:8px">Exam Pass Percentage</h4>
+              <div style="height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted)">Line chart placeholder</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px">
+          <h4>Quick Links</h4>
+          <div class="quicklinks">
+            <button class="btn secondary" onclick="openView('admissions')">Admissions</button>
+            <button class="btn secondary" onclick="openView('fees')">Fees</button>
+            <button class="btn secondary" onclick="openView('hostel')">Hostel Management</button>
+            <button class="btn secondary" onclick="openView('exams')">Examination Records</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admissions -->
+      <section id="admissions" class="view" style="display:none">
+        <div class="module">
+          <div class="left">
+            <div class="card">
+              <h3>Online Admission Form</h3>
+              <form id="admissionForm" onsubmit="submitAdmission(event)">
+                <div class="row"><div style="flex:1"><label>Full Name</label><input required id="adName" /></div><div style="flex:1"><label>Roll Number</label><input id="adRoll" /></div></div>
+                <div class="row"><div style="flex:1"><label>Email Address</label><input id="adEmail" type="email"/></div><div style="flex:1"><label>Phone Number</label><input id="adPhone"/></div></div>
+                <div class="row"><div style="flex:1"><label>Course Applied For</label><select id="adCourse"><option>B.Sc. Computer Science</option><option>B.A. English</option><option>B.Tech. Electrical</option></select></div><div style="flex:1"><label>Document Uploads</label><input type="file"/></div></div>
+                <div style="margin-top:8px"><button class="btn">Submit Application</button></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="right">
+            <div class="card">
+              <h4>Application Status</h4>
+              <div style="margin-top:10px">
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div><strong>Applied</strong> <span style="color:var(--muted);font-size:13px">2024-03-10</span></div>
+                  <div><strong>Documents Verified</strong> <span class="status green">In Progress</span></div>
+                  <div><strong>Interview</strong> <span class="status">Pending</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h4>Recent Applicants</h4>
+              <ul style="list-style:none;margin-top:10px">
+                <li style="padding:8px 0;border-bottom:1px solid #f3f3f3">Alice Johnson <span style="float:right;color:var(--muted)">Applied</span></li>
+                <li style="padding:8px 0;border-bottom:1px solid #f3f3f3">Bob Williams <span style="float:right;color:var(--muted)">Verified</span></li>
+                <li style="padding:8px 0;border-bottom:1px solid #f3f3f3">Charlie Davis <span style="float:right;color:var(--muted)">Applied</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fees -->
+      <section id="fees" class="view" style="display:none">
+        <div class="module">
+          <div class="left">
+            <div class="card">
+              <h3>Fee Collection Module</h3>
+              <div style="margin-top:12px">
+                <label>Student ID</label>
+                <input id="feeStudent" value="S001" />
+                <div style="display:flex;gap:12px;margin-top:12px">
+                  <div style="flex:1"><label>Student Name</label><select id="feeStudentName"><option>Alice Johnson (S001)</option><option>Bob Williams (S002)</option></select></div>
+                  <div style="flex:1"><label>Course</label><input value="Computer Science" readonly/></div>
+                </div>
+
+                <div style="margin-top:12px;padding:12px;border-radius:8px;background:#fafafa">
+                  <h4>Fee Breakdown</h4>
+                  <table style="width:100%">
+                    <tbody>
+                      <tr><td>Tuition Fee</td><td style="text-align:right">₹1000.00</td></tr>
+                      <tr><td>Library Fee</td><td style="text-align:right">₹100.00</td></tr>
+                      <tr><td>Hostel Fee</td><td style="text-align:right">₹400.00</td></tr>
+                      <tr><td>Examination Fee</td><td style="text-align:right">₹150.00</td></tr>
+                      <tr><td style="font-weight:700">Total Amount Due</td><td style="text-align:right;font-weight:700">₹1650.00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div style="margin-top:12px"><label>Payment Method</label>
+                  <div style="display:flex;gap:8px;margin-top:6px"><label><input type="radio" name="pm" checked/> Credit Card</label><label><input type="radio" name="pm"/> Debit Card</label><label><input type="radio" name="pm"/> UPI</label></div>
+                  <div style="margin-top:8px"><input placeholder="Card Number"/></div>
+                  <div style="display:flex;gap:8px;margin-top:8px"><input placeholder="Card Holder Name" style="flex:2"/><input placeholder="MM/YY" style="flex:1"/><input placeholder="CVV" style="flex:1"/></div>
+                  <div style="margin-top:10px"><button class="btn" onclick="fakePayment()">Process Payment</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="right">
+            <div class="card">
+              <h4>Current Payment Status</h4>
+              <div style="margin-top:12px"><div class="status orange">Pending</div><div style="color:var(--muted);margin-top:8px">Payment for ₹1650.00 is pending.</div></div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h4>Digital Receipt</h4>
+              <div style="margin-top:8px;color:var(--muted)">
+                <div>Payment ID: FP-20240901-001</div>
+                <div>Date: 2025-09-01</div>
+                <div>Student: Alice Johnson</div>
+                <div style="margin-top:8px"><strong>Amount Paid:</strong> ₹1650.00</div>
+                <div style="margin-top:8px"><button class="btn secondary">Download Receipt</button> <button class="btn">Print Receipt</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hostel -->
+      <section id="hostel" class="view" style="display:none">
+        <div class="card">
+          <h3>Hostel Management Dashboard</h3>
+          <div style="display:flex;gap:16px;margin-top:12px">
+            <div style="flex:1;padding:12px;background:#fff;border-radius:8px">Total Rooms<br/><strong>12</strong></div>
+            <div style="flex:1;padding:12px;background:#fff;border-radius:8px">Occupied Rooms<br/><strong>4</strong></div>
+            <div style="flex:1;padding:12px;background:#fff;border-radius:8px">Vacant Rooms<br/><strong>7</strong></div>
+            <div style="flex:1;padding:12px;background:#fff;border-radius:8px">Occupancy Rate<br/><strong>33.3%</strong></div>
+          </div>
+
+          <div style="margin-top:16px">
+            <h4>Room Allocation & Status</h4>
+            <table style="margin-top:12px">
+              <thead><tr><th>Room No.</th><th>Block</th><th>Floor</th><th>Capacity</th><th>Occupants</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="roomList">
+                <!-- populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exams -->
+      <section id="exams" class="view" style="display:none">
+        <div class="module">
+          <div class="left">
+            <div class="card">
+              <h3>Enter Student Marks</h3>
+              <div style="margin-top:12px">
+                <div class="row"><div style="flex:1"><label>Semester</label><select><option>Fall 2023</option></select></div><div style="flex:1"><label>Course</label><select><option>B.Sc. Computer Science</option></select></div></div>
+                <div style="margin-top:12px">
+                  <table>
+                    <thead><tr><th>Student ID</th><th>Student Name</th><th>Marks (out of 100)</th></tr></thead>
+                    <tbody>
+                      <tr><td>S001</td><td>Alice Johnson</td><td><input style="width:80px" value="85"/></td></tr>
+                      <tr><td>S002</td><td>Bob Williams</td><td><input style="width:80px" value="78"/></td></tr>
+                      <tr><td>S003</td><td>Charlie Brown</td><td><input style="width:80px" value="92"/></td></tr>
+                    </tbody>
+                  </table>
+                  <div style="margin-top:12px"><button class="btn">Save Marks</button></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px" class="card">
+              <h4>Recent Examination Batches</h4>
+              <table>
+                <thead><tr><th>Batch ID</th><th>Exam Name</th><th>Date</th><th>Total Students</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>EXM001</td><td>Fall 2023 Mid-Term</td><td>2023-11-15</td><td>150</td><td><span class="status green">Completed</span></td></tr>
+                  <tr><td>EXM002</td><td>Spring 2024 Quiz 1</td><td>2024-02-28</td><td>120</td><td><span class="status">Graded</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="right">
+            <div class="card">
+              <h4>Overall Performance</h4>
+              <div style="height:160px;display:flex;align-items:center;justify-content:center;color:var(--muted)">Donut chart</div>
+              <div style="margin-top:8px"><button class="btn secondary">Export to Excel</button> <button class="btn secondary">Export to PDF</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Dashboard -->
+      <section id="student" class="view" style="display:none">
+        <div class="card">
+          <h3>Student Dashboard</h3>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px">
+            <div style="padding:12px;background:#fff;border-radius:8px">Admission Status<br/><strong>Confirmed</strong></div>
+            <div style="padding:12px;background:#fff;border-radius:8px">Fee Summary<br/><strong>₹500.00</strong></div>
+            <div style="padding:12px;background:#fff;border-radius:8px">Hostel Details<br/><strong>Block A, Room 203</strong></div>
+            <div style="padding:12px;background:#fff;border-radius:8px">Latest Exam Results<br/><strong>GPA: 3.85</strong></div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:12px">
+            <div style="flex:2" class="card">
+              <h4>Notifications</h4>
+              <ul style="margin-top:10px;color:var(--muted)">
+                <li>Final Exam Schedule Released</li>
+                <li>Course Registration Dates</li>
+                <li>Scholarship Application Deadline</li>
+              </ul>
+            </div>
+            <div style="flex:1" class="card">
+              <h4>Academic Progress</h4>
+              <div style="margin-top:10px">Overall GPA <strong>3.85 / 4.00</strong></div>
+              <div style="margin-top:12px">Credits Completed <strong>60 / 120</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <button class="logout">Logout</button>
+
+  <script>
+    // Simple client-side view switching + small behaviors
+    const views = document.querySelectorAll('.view');
+    function openView(id){
+      views.forEach(v=>v.style.display = v.id === id ? '' : 'none');
+      document.querySelectorAll('nav.menu a').forEach(a=>a.classList.toggle('active', a.dataset.view===id));
+      document.getElementById('pageTitle').innerText = id.charAt(0).toUpperCase()+id.slice(1).replace(/-/g,' ')+ (id==='dashboard'? '':'');
+    }
+    document.querySelectorAll('nav.menu a').forEach(a=>a.addEventListener('click', e=>{e.preventDefault();openView(a.dataset.view)}));
+
+    // Admission form fake submit
+    function submitAdmission(e){
+      e.preventDefault();
+      const name = document.getElementById('adName').value || 'Unnamed';
+      alert('Application submitted for '+name+' (demo only)');
+      document.getElementById('admissionForm').reset();
+    }
+
+    // Fake payment
+    function fakePayment(){
+      alert('Payment processed (demo). Receipt generated.');
+      // update status badge
+      document.querySelector('#fees .status.orange').classList.remove('orange');
+      document.querySelector('#fees .status').classList.add('green');
+      document.querySelector('#fees .status').innerText = 'Paid';
+    }
+
+    // Populate room list
+    const rooms = [
+      ['A-101','A',1,2,2,'Occupied'],['A-102','A',1,2,1,'Vacant'],['B-201','B',2,3,3,'Occupied'],['B-202','B',2,3,0,'Vacant'],['C-301','C',3,4,4,'Occupied'],['C-302','C',3,4,0,'Vacant'],['A-103','A',1,2,0,'Vacant'],['A-104','A',1,2,2,'Occupied'],['B-203','B',2,3,1,'Vacant'],['C-303','C',3,4,2,'Vacant'],['D-401','D',4,1,1,'Maintenance'],['D-402','D',4,1,0,'Vacant']
+    ];
+    const tbody = document.getElementById('roomList');
+    rooms.forEach(r=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td><a href='#' onclick="alert('Allocate student to ${r[0]} (demo)')">Allocate Student</a></td>`;
+      tbody.appendChild(tr);
+    });
+
+    // initial view
+    openView('dashboard');
+  </script>
+</body>
+</html>
